@@ -182,6 +182,11 @@
   </div>
 </details>`).join('')}</div>` });
 
+    // worries: 브랜드가 준 '이럴 때' 세탁 고민 예시 — [고민, '', 상황 예시]
+    const wr = C.worries;
+    if (wr && has(wr.items)) parts.push({ title: wr.title || '세탁 고민', desc: wr.intro, open: wr.open,
+      body: situationCards(wr.items) });
+
     // 핵심 내용 · 작용 원리
     const pc = P.principle;
     if (has(P.flowRequests) || pc) parts.push({ title: (P.flowTitle || '영상 흐름') + (pc ? ' &middot; 작용 원리' : ''), desc: '영상에 담을 내용과 원리 설명 방법이에요.',
@@ -191,6 +196,11 @@
   <ol class="principle-steps">${list(pc.steps).map(st => `<li><strong>${st[0]}</strong><span>${st[1]}</span></li>`).join('')}</ol>
   ${pc.outro ? `<div class="principle-outro">${pc.outro}</div>` : ''}
 </div>` : '') });
+
+    // facts: 제품 특징과 시험 조건 — [특징, 설명, 시험 조건]
+    const fc = C.facts;
+    if (fc && has(fc.rows)) parts.push({ title: fc.title || '제품 특징', desc: fc.intro,
+      body: `<div class="fact-list">${fc.rows.map((r) => `<div class="fact-card"><div class="fact-name">${r[0]}</div>${r[1] ? `<div class="fact-desc">${r[1]}</div>` : ''}${r[2] ? `<div class="fact-cond">${r[2]}</div>` : ''}</div>`).join('')}</div>${fc.note ? `<div class="ref-note" style="margin-top:12px;">${fc.note}</div>` : ''}` });
 
     // 콘텐츠 흐름 (시나리오)
     const sc = C.scenario === false ? null : P.scenario;
